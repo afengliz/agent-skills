@@ -1,0 +1,10 @@
+{
+  "last_updated": "2026-03-09T16:11:37.667400",
+  "fixes": [
+    "判断环境是否为 SaaS 时，优先检查目标环境配置中的 serveMode；serveMode=saas 视为 SaaS 环境，否则视为私有部署环境。",
+    "当用户要求把环境切换为 SaaS 时，标准操作是登录 dumpserver，进入对应环境后执行 ones-ai-k8s，并在 config/private.yaml 中修改或添加 enablePlugin: true、serveMode: saas、cloudType: \"saas\"。",
+    "若环境当前为非 SaaS，后续插件生命周期调试前应先完成上述 private.yaml 配置调整，而不是只停留在口头确认或 wiki 提示。",
+    "涉及登录 jumpdev/devjump、堡垒机、操作机或执行 scripts/debug-dev.sh 的流程时，必须把堡垒机密码作为硬门禁信息；未提供密码时，禁止进入环境操作机、禁止执行 debug-dev.sh、禁止修改远程 config/private.yaml。"
+  ],
+  "custom_prompts": "在进行远程环境联通或 SaaS 配置切换前，若链路包含 jumpdev/devjump 堡垒机登录，先把堡垒机密码列为 Preflight 硬门禁并向用户索取；未拿到密码时，只允许停留在本地校验、文档记录与阻塞说明，禁止启动需要交互密码的远程脚本或 SSH 会话。"
+}
